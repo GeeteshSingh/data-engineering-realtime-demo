@@ -9,9 +9,6 @@ import plotly.express as px
 REPO_ROOT = Path(__file__).resolve().parent
 DATA_DIR = REPO_ROOT / "output"
 
-st.set_page_config(page_title="Live Events Analytics")
-st.title("Realtime Events Analytics")
-
 if not DATA_DIR.exists():
     SAMPLE = REPO_ROOT / "sample_data"
     if SAMPLE.exists():
