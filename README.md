@@ -10,4 +10,12 @@ Architecture:
 4. Run dashboard: `streamlit run analytics/streamlit_app.py`
 
 Output directory: `./output` (parquet files)
-# data-engineering-realtime
+┌───────────────┐       ┌─────────────┐       ┌────────────┐       ┌───────────────────┐
+│ Event Producer│  ─→   │ Kafka Topic │  ─→   │Py Consumer │  ─→   │  Parquet Storage  │
+└───────────────┘       └─────────────┘       └────────────┘       └──────────┬────────┘
+                                                                              │
+                                                                              ▼
+                                                                  ┌─────────────────────┐
+                                                                  │ Streamlit Dashboard │
+                                                                  └─────────────────────┘
+
