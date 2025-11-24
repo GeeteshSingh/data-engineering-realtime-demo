@@ -6,11 +6,19 @@ import glob, os
 import plotly.express as px
 
 # Use repo-relative absolute path so streamlit always finds the right folder
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parent
 DATA_DIR = REPO_ROOT / "output"
 
 st.set_page_config(page_title="Live Events Analytics")
 st.title("Realtime Events Analytics")
+
+if not DATA_DIR.exists():
+    SAMPLE = REPO_ROOT / "sample_data"
+    if SAMPLE.exists():
+        DATA_DIR = SAMPLE
+
+st.set_page_config(page_title="Live Events Analytics")
+st.title("Realtime Events Analytics (demo)")
 
 st.write("DEBUG: looking for parquet in:", str(DATA_DIR))
 if not DATA_DIR.exists():
